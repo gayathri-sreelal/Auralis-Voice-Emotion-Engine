@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Model weights / caches (large — don't commit)
+models/
+*.pt
+*.bin
+*.ckpt
+whisper_cache/
+.cache/
+
+# Audio artifacts generated during dev/testing
+*.wav
+*.mp3
+!tests/fixtures/*.wav
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/

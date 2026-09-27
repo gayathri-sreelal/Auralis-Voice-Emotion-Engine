@@ -1,0 +1,18 @@
+# --- Week 1: STT + WebRTC foundation ---
+faster-whisper==1.0.3          # local Whisper inference (CTranslate2 backend, fast on CPU/GPU)
+aiortc                         # WebRTC peer connections in Python
+aiohttp                        # async HTTP, used for aiortc signaling examples
+fastapi==0.115.0               # signaling server / API layer
+uvicorn[standard]==0.30.6      # ASGI server for FastAPI
+python-dotenv==1.0.1           # load .env config
+numpy>=1.26.4
+av                             # audio/video frame handling for aiortc
+
+# --- Week 2: emotion + LLM (add when you get there) ---
+# torch==2.4.1                 # required by wav2vec2 + silero-vad
+# transformers==4.44.2         # Wav2Vec2 emotion classifier
+# silero-vad==5.1.2            # voice activity detection
+# ollama==0.3.3                # local Llama 3 client
+
+# --- Week 3: TTS (add later) ---
+# TTS==0.22.0                  # Coqui XTTSv2
