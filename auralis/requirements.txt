@@ -1,0 +1,22 @@
+# --- Week 1: STT + WebRTC foundation ---
+faster-whisper==1.0.3          # local Whisper inference (CTranslate2 backend, fast on CPU/GPU)
+aiortc==1.9.0                  # WebRTC peer connections in Python
+aiohttp==3.10.5                # async HTTP, used for aiortc signaling examples
+fastapi==0.115.0               # signaling server / API layer
+uvicorn[standard]==0.30.6      # ASGI server for FastAPI
+python-dotenv==1.0.1           # load .env config
+numpy==1.26.4
+av==12.3.0                     # audio/video frame handling for aiortc
+
+# --- Week 2: VAD + emotion + LLM ---
+torch                         # required by wav2vec2 + silero-vad (unpinned: grabs a wheel matching your Python)
+transformers                  # Wav2Vec2 emotion classifier
+silero-vad                    # voice activity detection (bundles its own ONNX model, no download needed)
+requests                      # used by faster-whisper internally + our Ollama client
+soundfile                     # audio file I/O for emotion/classifier.py's standalone test
+
+# Note: Llama 3 itself runs via Ollama (https://ollama.com), a separate local
+# install — not a pip package. Install it, then: ollama pull llama3
+
+# --- Week 3: TTS (add later) ---
+# TTS==0.22.0                  # Coqui XTTSv2

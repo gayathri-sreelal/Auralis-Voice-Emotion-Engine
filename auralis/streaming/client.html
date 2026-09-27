@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Auralis — WebRTC Mic Test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 60px auto; text-align: center; }
+    button { font-size: 16px; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; }
+    #start { background: #16a34a; color: white; }
+    #stop { background: #dc2626; color: white; }
+    #status { margin-top: 20px; color: #555; }
+  </style>
+</head>
+<body>
+  <h2>Auralis — Week 1 Mic Test</h2>
+  <p>Connects your mic to the backend over WebRTC. Watch the server console for live transcripts.</p>
+  <button id="start">Start Mic</button>
+  <button id="stop" disabled>Stop</button>
+  <div id="status">Idle</div>
+
+  <script>
+    let pc = null;
+    let localStream = null;
+
+    async function start() {
+      document.getElementById('status').textContent = 'Requesting mic access...';
+      localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+      pc = new RTCPeerConnection();
+      localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+
+      pc.onconnectionstatechange = () => {
+        document.getElementById('status').textContent = 'Connection: ' + pc.connectionState;
+      };
+
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+
+      const response = await fetch('/offer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sdp: pc.localDescription.sdp, type: pc.localDescription.type }),
+      });
+      const answer = await response.json();
+      await pc.setRemoteDescription(answer);
+
+      document.getElementById('start').disabled = true;
+      document.getElementById('stop').disabled = false;
+    }
+
+    function stop() {
+      if (pc) pc.close();
+      if (localStream) localStream.getTracks().forEach(t => t.stop());
+      document.getElementById('status').textContent = 'Stopped';
+      document.getElementById('start').disabled = false;
+      document.getElementById('stop').disabled = true;
+    }
+
+    document.getElementById('start').onclick = start;
+    document.getElementById('stop').onclick = stop;
+  </script>
+</body>
+</html>
